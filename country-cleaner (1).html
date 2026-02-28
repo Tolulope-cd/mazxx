@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>1464 Country Cleaner — Houston, Texas</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@300;400;600;700;800&display=swap');
+
+/* ============================
+   VARIABLES — Brown + Blue
+============================ */
+:root{
+  --brown:       #7B4F2E;
+  --brown-dark:  #5C3820;
+  --brown-light: #F5EDE4;
+  --brown-mid:   #C49A78;
+  --blue:        #1B4FD8;
+  --blue-dark:   #1340B0;
+  --blue-light:  #E8F0FE;
+  --cream:       #FDF8F3;
+  --white:       #FFFFFF;
+  --dark:        #1E1108;
+  --grey:        #6B5B4E;
+  --warm-line:   #E8D5C4;
+  --radius:      18px;
+}
+
+/* ============================
+   BASE
+============================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Nunito',sans-serif;
+  color:var(--dark);
+  background:var(--white);
+  overflow-x:hidden;
+}
+h1,h2,h3,h4,h5{font-family:'Playfair Display',serif;line-height:1.2;}
+p{line-height:1.85;color:var(--grey);}
+a{text-decoration:none;}
+ul{list-style:none;}
+
+/* ============================
+   TOPBAR
+============================ */
+.topbar{
+  background:var(--brown);
+  color:rgba(255,255,255,.9);
+  font-size:.82rem;
+  font-weight:600;
+  padding:9px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.topbar a{color:rgba(255,255,255,.9);font-weight:700;}
+.topbar .tb-right{display:flex;gap:20px;align-items:center;}
+
+/* ============================
+   NAVBAR
+============================ */
+nav{
+  position:sticky;top:0;z-index:1000;
+  background:rgba(255,255,255,.98);
+  backdrop-filter:blur(12px);
+  border-bottom:2px solid var(--warm-line);
+  padding:0 5%;
+  height:72px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:box-shadow .3s;
+}
+nav.scrolled{box-shadow:0 4px 30px rgba(123,79,46,.15);}
+
+.logo{display:flex;flex-direction:column;line-height:1;}
+.logo-top{
+  font-family:'Playfair Display',serif;
+  font-size:1.05rem;font-weight:900;
+  color:var(--brown);letter-spacing:3px;
+  text-transform:uppercase;
+}
+.logo-bottom{
+  font-family:'Nunito',sans-serif;
+  font-size:.72rem;font-weight:700;
+  color:var(--blue);letter-spacing:2px;
+  text-transform:uppercase;
+}
+.logo-num{
+  font-size:1.6rem;font-weight:900;
+  color:var(--brown);font-family:'Playfair Display',serif;
+  line-height:1;
+}
+
+.nav-links{display:flex;align-items:center;gap:2px;}
+.nav-links a{
+  font-size:.88rem;font-weight:700;color:var(--dark);
+  padding:7px 13px;border-radius:10px;transition:all .2s;white-space:nowrap;
+}
+.nav-links a:hover,.nav-links a.active{
+  color:var(--brown);background:var(--brown-light);
+}
+.nav-links .btn-nav{
+  background:var(--brown);color:var(--white)!important;
+  border-radius:30px;padding:9px 22px!important;margin-left:8px;
+}
+.nav-links .btn-nav:hover{background:var(--brown-dark)!important;color:white!important;}
+
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{width:24px;height:2.5px;background:var(--brown);border-radius:2px;transition:.3s;}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+
+.mobile-menu{
+  display:none;position:sticky;top:72px;z-index:999;
+  background:white;border-bottom:2px solid var(--warm-line);
+  padding:16px 5%;flex-direction:column;gap:4px;
+  box-shadow:0 10px 30px rgba(123,79,46,.1);
+}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{
+  padding:13px 16px;border-radius:12px;font-weight:700;
+  color:var(--dark);font-size:.95rem;transition:.2s;
+}
+.mobile-menu a:hover{background:var(--brown-light);color:var(--brown);}
+
+/* ============================
+   HERO
+============================ */
+#home{
+  min-height:92vh;
+  background:
+    linear-gradient(135deg,rgba(92,56,32,.9) 0%,rgba(27,79,216,.75) 100%),
+    url('https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=1600&q=80') center/cover no-repeat;
+  display:flex;align-items:center;
+  padding:60px 5% 60px;
+  position:relative;
+  overflow:hidden;
+}
+#home::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;height:80px;
+  background:var(--cream);
+  clip-path:ellipse(55% 100% at 50% 100%);
+}
+
+.hero-inner{max-width:660px;position:relative;z-index:1;}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--brown-mid);
+  color:white;font-weight:800;font-size:.75rem;
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:7px 18px;border-radius:30px;margin-bottom:22px;
+  box-shadow:0 4px 16px rgba(123,79,46,.4);
+}
+
+.hero-title{
+  font-size:clamp(2.6rem,6vw,5rem);
+  color:white;line-height:1.05;margin-bottom:18px;
+  animation:fadeUp .8s ease both;
+}
+.hero-title span{
+  color:#F5C589;
+  display:block;
+}
+.hero-sub{
+  color:rgba(255,255,255,.88);font-size:1.1rem;font-weight:400;
+  margin-bottom:34px;max-width:520px;
+}
+.hero-address{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.15);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.25);
+  color:white;padding:10px 20px;border-radius:50px;
+  font-size:.88rem;font-weight:700;margin-bottom:30px;
+}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px;}
+.btn-warm{
+  background:#F5C589;color:var(--brown-dark);font-weight:800;
+  padding:14px 32px;border-radius:50px;border:none;
+  font-size:.95rem;cursor:pointer;transition:all .3s;
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Nunito',sans-serif;
+}
+.btn-warm:hover{background:#f0b870;transform:translateY(-2px);box-shadow:0 10px 28px rgba(245,197,137,.5);}
+.btn-ghost{
+  background:transparent;color:white;font-weight:700;
+  padding:14px 32px;border-radius:50px;
+  border:2px solid rgba(255,255,255,.5);
+  font-size:.95rem;cursor:pointer;transition:all .3s;
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Nunito',sans-serif;
+}
+.btn-ghost:hover{border-color:white;background:rgba(255,255,255,.12);}
+
+/* Stats bar */
+.stats-bar{
+  display:flex;flex-wrap:wrap;
+  background:white;border-radius:22px;
+  box-shadow:0 20px 60px rgba(123,79,46,.2);
+  margin-top:52px;padding:26px 32px;gap:10px;
+  border:1px solid var(--warm-line);
+  position:relative;z-index:1;
+}
+.stat{text-align:center;flex:1;min-width:90px;}
+.stat-n{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;font-weight:900;color:var(--brown);line-height:1;
+}
+.stat-l{font-size:.75rem;color:var(--grey);font-weight:700;margin-top:4px;text-transform:uppercase;letter-spacing:.5px;}
+.stat-div{width:1px;background:var(--warm-line);align-self:center;height:44px;}
+
+/* ============================
+   SECTION COMMONS
+============================ */
+section{padding:90px 5%;}
+.sec-wrap{background:var(--cream);}
+.sec-tag{
+  display:inline-block;font-size:.72rem;font-weight:800;
+  letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--brown);background:var(--brown-light);
+  padding:5px 14px;border-radius:30px;margin-bottom:12px;
+}
+.sec-title{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;color:var(--dark);margin-bottom:12px;}
+.sec-line{width:50px;height:5px;background:linear-gradient(90deg,var(--brown),var(--blue));border-radius:10px;margin:0 auto 16px;}
+.sec-line.left{margin:0 0 16px;}
+.text-center{text-align:center;}
+.sec-sub{max-width:540px;margin:0 auto;font-size:1rem;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+
+/* ============================
+   SERVICE CARDS
+============================ */
+.card{
+  background:white;border-radius:20px;padding:32px 26px;
+  border:2px solid var(--warm-line);
+  transition:all .35s cubic-bezier(.23,1,.32,1);
+  position:relative;overflow:hidden;height:100%;
+  cursor:default;
+}
+.card::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,var(--brown),var(--blue));
+  transform:scaleX(0);transition:.3s;border-radius:0 0 5px 5px;
+}
+.card:hover{transform:translateY(-8px);box-shadow:0 24px 60px rgba(123,79,46,.13);border-color:var(--brown-mid);}
+.card:hover::before{transform:scaleX(1);}
+.card-icon{
+  width:64px;height:64px;
+  background:linear-gradient(135deg,var(--brown-light),#fff);
+  border-radius:18px;border:2px solid var(--warm-line);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.7rem;margin-bottom:16px;
+}
+.card h5{font-size:1.1rem;margin-bottom:10px;color:var(--dark);}
+.card p{font-size:.9rem;}
+.card-price{
+  display:inline-block;
+  font-weight:800;color:var(--brown);font-size:.85rem;
+  margin-top:14px;background:var(--brown-light);
+  padding:4px 14px;border-radius:20px;
+}
+
+/* ============================
+   PICKUP SECTION
+============================ */
+.img-wrap{position:relative;border-radius:24px;overflow:hidden;}
+.img-wrap img{width:100%;height:460px;object-fit:cover;border-radius:24px;}
+.float-badge{
+  position:absolute;bottom:22px;left:22px;background:white;
+  border-radius:16px;padding:14px 20px;
+  box-shadow:0 10px 40px rgba(123,79,46,.2);
+  display:flex;align-items:center;gap:14px;
+  border:2px solid var(--warm-line);
+}
+.float-badge .ico{font-size:2.2rem;}
+.float-badge .big{
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem;font-weight:900;color:var(--brown);
+}
+.float-badge .sm{font-size:.75rem;color:var(--grey);font-weight:700;}
+
+.check-list li{
+  padding:11px 0;display:flex;align-items:flex-start;gap:12px;
+  border-bottom:1px dashed var(--warm-line);font-size:.93rem;color:var(--dark);
+}
+.check-list li:last-child{border-bottom:none;}
+.ck-ico{flex-shrink:0;margin-top:1px;}
+
+.btn-brown{
+  background:var(--brown);color:white;font-weight:800;
+  padding:14px 32px;border-radius:50px;border:none;
+  font-size:.95rem;cursor:pointer;transition:all .3s;
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Nunito',sans-serif;margin-top:24px;
+}
+.btn-brown:hover{background:var(--brown-dark);transform:translateY(-2px);box-shadow:0 10px 30px rgba(123,79,46,.35);}
+.btn-blue{
+  background:var(--blue);color:white;font-weight:800;
+  padding:14px 32px;border-radius:50px;border:none;
+  font-size:.95rem;cursor:pointer;transition:all .3s;
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Nunito',sans-serif;margin-top:24px;
+}
+.btn-blue:hover{background:var(--blue-dark);transform:translateY(-2px);box-shadow:0 10px 30px rgba(27,79,216,.3);}
+
+/* ============================
+   ALTERATION — warm dark bg
+============================ */
+#alteration{
+  background:linear-gradient(135deg,var(--brown-dark) 0%,#1a2a5e 100%);
+}
+#alteration .sec-tag{background:rgba(245,197,137,.2);color:#F5C589;}
+#alteration .sec-title{color:white;}
+#alteration p{color:rgba(255,255,255,.7);}
+#alteration .sec-line.left{background:linear-gradient(90deg,#F5C589,var(--blue));}
+#alteration .check-list li{color:rgba(255,255,255,.85);border-bottom-color:rgba(255,255,255,.1);}
+#alteration .btn-brown{background:#F5C589;color:var(--brown-dark);}
+#alteration .btn-brown:hover{background:#f0b870;color:var(--brown-dark);}
+.img-full{width:100%;height:460px;object-fit:cover;border-radius:24px;}
+
+/* ============================
+   LOCATIONS
+============================ */
+.loc-card{
+  background:white;border-radius:20px;padding:28px;
+  border:2px solid var(--warm-line);height:100%;
+  transition:all .3s;
+}
+.loc-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 20px 50px rgba(123,79,46,.15);
+  border-color:var(--brown-mid);
+}
+.loc-icon{
+  width:52px;height:52px;
+  background:linear-gradient(135deg,var(--brown-light),white);
+  border:2px solid var(--warm-line);
+  border-radius:14px;display:flex;align-items:center;
+  justify-content:center;font-size:1.4rem;margin-bottom:14px;
+}
+.loc-card h5{font-size:1.05rem;margin-bottom:8px;color:var(--dark);}
+.loc-card p{font-size:.88rem;}
+.loc-hours{
+  font-size:.8rem;font-weight:800;color:var(--brown);
+  margin-top:12px;background:var(--brown-light);
+  display:inline-block;padding:3px 12px;border-radius:20px;
+}
+.map-box{
+  margin-top:36px;border-radius:22px;overflow:hidden;
+  box-shadow:0 20px 60px rgba(123,79,46,.12);
+  border:3px solid var(--warm-line);
+}
+.map-box iframe{width:100%;height:380px;border:0;display:block;}
+
+/* ============================
+   WHY US
+============================ */
+.why-card{
+  text-align:center;padding:32px 22px;border-radius:20px;
+  background:white;border:2px solid var(--warm-line);
+  transition:all .3s;
+}
+.why-card:hover{transform:translateY(-5px);box-shadow:0 16px 50px rgba(123,79,46,.12);}
+.why-icon{
+  width:70px;height:70px;border-radius:50%;
+  background:linear-gradient(135deg,var(--brown-light),var(--blue-light));
+  border:2px solid var(--warm-line);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;margin:0 auto 18px;transition:all .3s;
+}
+.why-card:hover .why-icon{
+  background:linear-gradient(135deg,var(--brown),var(--blue));
+  transform:scale(1.1) rotate(6deg);
+}
+.why-card h5{font-size:1.05rem;margin-bottom:8px;}
+
+/* ============================
+   TESTIMONIALS
+============================ */
+.tcard{
+  background:white;border-radius:20px;padding:32px;
+  border:2px solid var(--warm-line);position:relative;
+  transition:all .3s;
+}
+.tcard:hover{box-shadow:0 16px 50px rgba(123,79,46,.1);}
+.tcard::before{
+  content:'"';font-family:'Playfair Display',serif;
+  font-size:5.5rem;color:var(--brown-light);
+  position:absolute;top:-8px;left:18px;line-height:1;
+}
+.stars{color:var(--brown-mid);margin-bottom:14px;font-size:1.1rem;letter-spacing:2px;}
+.tcard p{font-style:italic;font-size:.92rem;}
+.reviewer{display:flex;align-items:center;gap:12px;margin-top:18px;}
+.ava{
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--brown),var(--blue));
+  color:white;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:.95rem;flex-shrink:0;
+}
+.rev-name{font-weight:800;font-size:.88rem;color:var(--dark);}
+.rev-role{font-size:.75rem;color:var(--grey);}
+
+/* ============================
+   CONTACT
+============================ */
+#contact{background:var(--cream);}
+.contact-wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:48px;align-items:start;}
+.cinfo-item{
+  display:flex;gap:14px;padding:16px 0;
+  border-bottom:1px solid var(--warm-line);
+}
+.cinfo-item:last-of-type{border-bottom:none;}
+.cinfo-icon{
+  width:48px;height:48px;
+  background:linear-gradient(135deg,var(--brown-light),white);
+  border:2px solid var(--warm-line);
+  border-radius:14px;display:flex;align-items:center;
+  justify-content:center;font-size:1.2rem;flex-shrink:0;
+}
+.cinfo-label{
+  font-size:.7rem;font-weight:800;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--brown-mid);
+}
+.cinfo-val{font-weight:800;color:var(--dark);font-size:.97rem;margin-top:2px;}
+.social-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;}
+.soc-btn{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--brown-light);border:2px solid var(--warm-line);
+  color:var(--brown);display:flex;align-items:center;
+  justify-content:center;font-weight:800;font-size:.8rem;
+  transition:all .2s;cursor:pointer;
+}
+.soc-btn:hover{background:var(--brown);color:white;transform:translateY(-3px);}
+
+.form-card{
+  background:white;border-radius:22px;padding:40px;
+  box-shadow:0 24px 80px rgba(123,79,46,.12);
+  border:2px solid var(--warm-line);
+}
+.form-card h4{font-size:1.35rem;margin-bottom:6px;}
+.form-card .form-sub{font-size:.88rem;margin-bottom:22px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-grid .full{grid-column:1/-1;}
+label{display:block;font-weight:700;font-size:.83rem;margin-bottom:6px;color:var(--dark);}
+input,select,textarea{
+  width:100%;padding:13px 16px;
+  border:2px solid var(--warm-line);
+  border-radius:12px;font-family:'Nunito',sans-serif;
+  font-size:.93rem;background:var(--cream);
+  transition:all .2s;outline:none;color:var(--dark);
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--brown);background:white;
+  box-shadow:0 0 0 4px rgba(123,79,46,.08);
+}
+textarea{resize:vertical;}
+.btn-submit{
+  width:100%;
+  background:linear-gradient(135deg,var(--brown),var(--blue));
+  color:white;font-weight:800;
+  padding:15px;border-radius:50px;border:none;
+  font-size:.97rem;cursor:pointer;transition:all .3s;
+  font-family:'Nunito',sans-serif;margin-top:6px;
+  letter-spacing:.3px;
+}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(123,79,46,.3);}
+.success-msg{
+  background:#f0fdf4;border:2px solid #86efac;color:#166534;
+  padding:14px 18px;border-radius:12px;margin-top:14px;
+  display:none;font-size:.9rem;font-weight:700;
+}
+
+/* ============================
+   FOOTER
+============================ */
+footer{
+  background:var(--dark);
+  padding:64px 5% 28px;
+}
+.footer-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1.2fr;gap:40px;}
+.ft-brand{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;color:white;line-height:1.1;}
+.ft-brand-num{color:#F5C589;}
+.ft-brand-name{font-size:.95rem;letter-spacing:3px;color:var(--brown-mid);}
+.ft-desc{font-size:.85rem;color:rgba(255,255,255,.45);margin-top:12px;line-height:1.8;}
+.ft-heading{
+  color:rgba(255,255,255,.9);font-weight:800;font-size:.78rem;
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;
+  padding-bottom:10px;border-bottom:2px solid rgba(123,79,46,.3);
+}
+.ft-link{
+  color:rgba(255,255,255,.5);font-size:.88rem;display:block;
+  margin-bottom:10px;transition:.2s;font-weight:600;
+}
+.ft-link:hover{color:#F5C589;padding-left:4px;}
+.ft-info{color:rgba(255,255,255,.5);font-size:.85rem;margin-bottom:10px;line-height:1.7;font-weight:600;}
+.ft-soc{display:flex;gap:10px;margin-top:14px;}
+.ft-soc a{
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  color:rgba(255,255,255,.6);display:flex;align-items:center;
+  justify-content:center;font-size:.8rem;font-weight:800;
+  transition:all .2s;
+}
+.ft-soc a:hover{background:var(--brown);color:white;border-color:var(--brown);}
+.ft-bottom{
+  border-top:1px solid rgba(255,255,255,.07);
+  padding-top:22px;margin-top:44px;
+  display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:10px;
+}
+.ft-copy{color:rgba(255,255,255,.3);font-size:.8rem;font-weight:600;}
+
+/* ============================
+   SCROLL TO TOP
+============================ */
+#stb{
+  position:fixed;bottom:28px;right:28px;width:46px;height:46px;
+  background:linear-gradient(135deg,var(--brown),var(--blue));
+  color:white;border:none;border-radius:50%;cursor:pointer;
+  opacity:0;transform:translateY(20px);transition:all .3s;
+  z-index:999;box-shadow:0 6px 20px rgba(123,79,46,.4);font-size:1.1rem;
+}
+#stb.show{opacity:1;transform:translateY(0);}
+#stb:hover{box-shadow:0 10px 30px rgba(123,79,46,.5);}
+
+/* ============================
+   ANIMATIONS
+============================ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+.fu{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+.fu.vis{opacity:1;transform:translateY(0);}
+.fu:nth-child(2){transition-delay:.1s;}
+.fu:nth-child(3){transition-delay:.2s;}
+.fu:nth-child(4){transition-delay:.3s;}
+
+/* ============================
+   RESPONSIVE
+============================ */
+@media(max-width:1024px){
+  .grid-4{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .topbar .tb-right{display:none;}
+  .grid-2,.grid-3,.contact-wrap{grid-template-columns:1fr;}
+  .grid-2 .order-rev{order:-1;}
+  .stats-bar{gap:14px;}
+  .stat-div{display:none;}
+  .footer-grid{grid-template-columns:1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  .ft-bottom{flex-direction:column;text-align:center;}
+  section{padding:70px 5%;}
+}
+@media(max-width:480px){
+  .grid-4{grid-template-columns:1fr;}
+  .hero-btns{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== TOP BAR ========== -->
+<div class="topbar">
+  <span>📍 17251 Westheimer Rd, Houston, TX</span>
+  <div class="tb-right">
+    <span>📞 <a href="tel:2812770001">(281) 277-0001</a></span>
+    <span>⏰ Mon–Sat: 7am – 8pm</span>
+  </div>
+</div>
+
+<!-- ========== NAVBAR ========== -->
+<nav id="navbar">
+  <a href="#home" class="logo">
+    <div class="logo-num">1464</div>
+    <div class="logo-bottom">Country Cleaner</div>
+  </a>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#locations">Locations</a>
+    <a href="#services">Services</a>
+    <a href="#pickup">Free Pickup &amp; Delivery</a>
+    <a href="#alteration">Alteration</a>
+    <a href="#contact" class="btn-nav">📞 Contact Us</a>
+  </div>
+  <div class="hamburger" id="ham" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMenu()">🏠 Home</a>
+  <a href="#locations" onclick="closeMenu()">📍 Locations</a>
+  <a href="#services" onclick="closeMenu()">🧴 Services</a>
+  <a href="#pickup" onclick="closeMenu()">🚚 Free Pickup &amp; Delivery</a>
+  <a href="#alteration" onclick="closeMenu()">✂️ Alteration</a>
+  <a href="#contact" onclick="closeMenu()">📞 Contact Us</a>
+</div>
+
+<!-- ========== HERO ========== -->
+<section id="home">
+  <div class="hero-inner">
+    <div class="hero-badge">⭐ Houston's Trusted Cleaner Since Day 1</div>
+    <h1 class="hero-title">
+      Where Clean<br>Clothes Feel Like<span>Home.</span>
+    </h1>
+    <p class="hero-sub">
+      Professional laundry, dry cleaning &amp; alterations — serving the Houston community with care, warmth and a smile, 7 days a week.
+    </p>
+    <div class="hero-address">
+      📍 17251 Westheimer Rd, Houston, TX &nbsp;|&nbsp; 📞 (281) 277-0001
+    </div>
+    <div class="hero-btns">
+      <button class="btn-warm" onclick="document.getElementById('pickup').scrollIntoView({behavior:'smooth'})">
+        🚚 Schedule Free Pickup
+      </button>
+      <button class="btn-ghost" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+        📋 See Our Services
+      </button>
+    </div>
+    <div class="stats-bar">
+      <div class="stat"><div class="stat-n">10K+</div><div class="stat-l">Happy Families</div></div>
+      <div class="stat-div"></div>
+      <div class="stat"><div class="stat-n">Houston</div><div class="stat-l">Texas Location</div></div>
+      <div class="stat-div"></div>
+      <div class="stat"><div class="stat-n">24hr</div><div class="stat-l">Fast Turnaround</div></div>
+      <div class="stat-div"></div>
+      <div class="stat"><div class="stat-n">4.9 ★</div><div class="stat-l">Google Rating</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERVICES ========== -->
+<section id="services" class="sec-wrap">
+  <div class="text-center fu">
+    <span class="sec-tag">What We Offer</span>
+    <h2 class="sec-title">Our Services</h2>
+    <div class="sec-line"></div>
+    <p class="sec-sub">From everyday wash &amp; fold to delicate dry cleaning — we treat every garment like it belongs to family.</p>
+  </div>
+  <div class="grid-3" style="margin-top:48px;">
+    <div class="card fu">
+      <div class="card-icon">👕</div>
+      <h5>Wash &amp; Fold</h5>
+      <p>Your clothes washed, dried and neatly folded with care. Same-day and next-day options available.</p>
+      <span class="card-price">🏷 Affordable Pricing</span>
+    </div>
+    <div class="card fu">
+      <div class="card-icon">👔</div>
+      <h5>Dry Cleaning</h5>
+      <p>Professional dry cleaning for suits, dresses &amp; delicate fabrics. Returned crisp, fresh and pressed.</p>
+      <span class="card-price">🏷 Per-Piece Pricing</span>
+    </div>
+    <div class="card fu">
+      <div class="card-icon">🔥</div>
+      <h5>Ironing &amp; Pressing</h5>
+      <p>Sharp, wrinkle-free clothes every time. We steam press and hand iron every single garment.</p>
+      <span class="card-price">🏷 Quick Turnaround</span>
+    </div>
+    <div class="card fu">
+      <div class="card-icon">🚚</div>
+      <h5>Free Pickup &amp; Delivery</h5>
+      <p>We come to your door, pick up your laundry, and deliver it back fresh. Easy and convenient.</p>
+      <span class="card-price">✅ Free Qualifying Orders</span>
+    </div>
+    <div class="card fu">
+      <div class="card-icon">✂️</div>
+      <h5>Alteration &amp; Repairs</h5>
+      <p>Hemming, resizing, zipper replacement &amp; button repairs — our skilled tailors handle it all.</p>
+      <span class="card-price">🏷 Starting at Low Cost</span>
+    </div>
+    <div class="card fu">
+      <div class="card-icon">🛏</div>
+      <h5>Bedding &amp; Comforters</h5>
+      <p>Large-load specialists. Duvets, comforters, blankets and curtains deep-cleaned and refreshed.</p>
+      <span class="card-price">🏷 Per-Set Pricing</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PICKUP & DELIVERY ========== -->
+<section id="pickup" style="background:white;">
+  <div class="grid-2">
+    <div class="img-wrap fu">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Free Pickup and Delivery Houston"/>
+      <div class="float-badge">
+        <div class="ico">⚡</div>
+        <div>
+          <div class="big">FREE</div>
+          <div class="sm">Pickup &amp; Delivery</div>
+        </div>
+      </div>
+    </div>
+    <div class="fu">
+      <span class="sec-tag">Pickup &amp; Delivery</span>
+      <h2 class="sec-title">We Come Right<br>to Your Door — Free</h2>
+      <div class="sec-line left"></div>
+      <p>No more hauling bags across Houston. We pick up your clothes, clean them with love, and deliver them back looking brand new — at no extra charge on qualifying orders.</p>
+      <ul class="check-list" style="margin-top:22px;">
+        <li><span class="ck-ico">✅</span><span><strong>Same-day service</strong> — call before 10am</span></li>
+        <li><span class="ck-ico">✅</span><span><strong>We cover Houston &amp; surroundings</strong></span></li>
+        <li><span class="ck-ico">✅</span><span><strong>7 days a week</strong> — we're always here</span></li>
+        <li><span class="ck-ico">✅</span><span><strong>Safe &amp; insured handling</strong> of all garments</span></li>
+        <li><span class="ck-ico">✅</span><span><strong>Easy booking</strong> — just call (281) 277-0001</span></li>
+      </ul>
+      <button class="btn-brown" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        🚚 Book a Pickup Today
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ALTERATION ========== -->
+<section id="alteration">
+  <div class="grid-2">
+    <div class="order-rev fu">
+      <span class="sec-tag">Expert Tailoring</span>
+      <h2 class="sec-title">Alteration &amp;<br>Repair Services</h2>
+      <div class="sec-line left"></div>
+      <p>Our in-house skilled tailors bring new life to your favourite garments — from a quick button fix to a full resize. Trusted by Houston families for years.</p>
+      <ul class="check-list" style="margin-top:22px;">
+        <li><span class="ck-ico">✂️</span><span>Hemming — pants, dresses, skirts</span></li>
+        <li><span class="ck-ico">✂️</span><span>Resizing — taking in or letting out</span></li>
+        <li><span class="ck-ico">✂️</span><span>Zipper replacement — all types</span></li>
+        <li><span class="ck-ico">✂️</span><span>Button &amp; patch repairs</span></li>
+        <li><span class="ck-ico">✂️</span><span>Lining repairs &amp; full restoration</span></li>
+      </ul>
+      <button class="btn-brown" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        ✂️ Request Alteration
+      </button>
+    </div>
+    <div class="fu">
+      <img class="img-full" src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=800&q=80" alt="Alteration Services"/>
+    </div>
+  </div>
+</section>
+
+<!-- ========== LOCATIONS ========== -->
+<section id="locations" class="sec-wrap">
+  <div class="text-center fu">
+    <span class="sec-tag">Find Us</span>
+    <h2 class="sec-title">Visit Us in Houston</h2>
+    <div class="sec-line"></div>
+    <p>Come see us — or let us come to you!</p>
+  </div>
+  <div class="grid-3" style="margin-top:44px;">
+    <div class="loc-card fu">
+      <div class="loc-icon">📍</div>
+      <h5>1464 Country Cleaner</h5>
+      <p>17251 Westheimer Rd<br>Houston, Texas</p>
+      <p style="margin-top:10px;font-weight:700;">📞 (281) 277-0001</p>
+      <p style="margin-top:6px;font-size:.85rem;">✉️ info@1464countrycleaner.com</p>
+      <div class="loc-hours">⏰ Mon–Sat: 7am – 8pm</div>
+    </div>
+    <div class="loc-card fu">
+      <div class="loc-icon">🚗</div>
+      <h5>Easy Parking</h5>
+      <p>Plenty of free parking available right outside our store on Westheimer Rd. Easy in and out!</p>
+      <p style="margin-top:10px;font-size:.85rem;">🅿️ Free street &amp; lot parking</p>
+      <div class="loc-hours">✅ No Appointment Needed</div>
+    </div>
+    <div class="loc-card fu">
+      <div class="loc-icon">🚚</div>
+      <h5>Service Delivery Area</h5>
+      <p>We offer free pickup &amp; delivery across Houston and surrounding neighborhoods.</p>
+      <p style="margin-top:10px;font-size:.85rem;">📞 Call to confirm your area</p>
+      <div class="loc-hours">⏰ 7 Days a Week</div>
+    </div>
+  </div>
+  <!-- Google Map — Houston Westheimer Rd -->
+  <div class="map-box fu">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3464.5!2d-95.6350!3d29.7355!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8640dc4a8c0e6b0b%3A0x3e3e3e3e3e3e3e3e!2s17251+Westheimer+Rd%2C+Houston%2C+TX+77082!5e0!3m2!1sen!2sus!4v1696000000000!5m2!1sen!2sus"
+      allowfullscreen="" loading="lazy">
+    </iframe>
+  </div>
+</section>
+
+<!-- ========== WHY US ========== -->
+<section id="why" style="background:white;">
+  <div class="text-center fu">
+    <span class="sec-tag">Why Country Cleaner</span>
+    <h2 class="sec-title">Why Houston Loves Us ❤️</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="grid-4" style="margin-top:44px;">
+    <div class="why-card fu">
+      <div class="why-icon">🌿</div>
+      <h5>Eco-Friendly</h5>
+      <p>Safe, gentle detergents that are kind to your clothes and the environment.</p>
+    </div>
+    <div class="why-card fu">
+      <div class="why-icon">🤝</div>
+      <h5>Family Friendly</h5>
+      <p>We treat every customer like a neighbour. Friendly, warm service every time.</p>
+    </div>
+    <div class="why-card fu">
+      <div class="why-icon">⚡</div>
+      <h5>Fast &amp; Reliable</h5>
+      <p>Same-day and 24-hour turnaround. Ready when you need it.</p>
+    </div>
+    <div class="why-card fu">
+      <div class="why-icon">💰</div>
+      <h5>Fair Pricing</h5>
+      <p>Honest, transparent pricing. No hidden fees — ever.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TESTIMONIALS ========== -->
+<section id="testimonials" class="sec-wrap">
+  <div class="text-center fu">
+    <span class="sec-tag">Reviews</span>
+    <h2 class="sec-title">What Houston Says About Us</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="grid-3" style="margin-top:44px;">
+    <div class="tcard fu">
+      <div class="stars">★★★★★</div>
+      <p>Country Cleaner is my go-to spot in Houston! They always do a perfect job and the staff are so friendly. My suits come back looking brand new every time!</p>
+      <div class="reviewer">
+        <div class="ava">M</div>
+        <div><div class="rev-name">Michael Johnson</div><div class="rev-role">Houston, TX Customer</div></div>
+      </div>
+    </div>
+    <div class="tcard fu">
+      <div class="stars">★★★★★</div>
+      <p>I love this place! They altered my daughter's prom dress perfectly and had it done the next day. Amazing service, very professional and super affordable!</p>
+      <div class="reviewer">
+        <div class="ava">S</div>
+        <div><div class="rev-name">Sandra Williams</div><div class="rev-role">Westheimer Area Customer</div></div>
+      </div>
+    </div>
+    <div class="tcard fu">
+      <div class="stars">★★★★★</div>
+      <p>The free pickup service is a game changer! They're always on time, the clothes come back smelling fresh and neatly folded. Can't ask for more!</p>
+      <div class="reviewer">
+        <div class="ava">D</div>
+        <div><div class="rev-name">David Torres</div><div class="rev-role">Houston, TX Customer</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact">
+  <div class="text-center fu">
+    <span class="sec-tag">Get In Touch</span>
+    <h2 class="sec-title">Contact Us 👋</h2>
+    <div class="sec-line"></div>
+    <p>Book a pickup, ask about our services, or just stop by and say hello!</p>
+  </div>
+  <div class="contact-wrap" style="margin-top:48px;">
+    <!-- Info -->
+    <div class="fu">
+      <div class="cinfo-item">
+        <div class="cinfo-icon">📞</div>
+        <div>
+          <div class="cinfo-label">Phone</div>
+          <div class="cinfo-val">(281) 277-0001</div>
+        </div>
+      </div>
+      <div class="cinfo-item">
+        <div class="cinfo-icon">📍</div>
+        <div>
+          <div class="cinfo-label">Address</div>
+          <div class="cinfo-val">17251 Westheimer Rd<br>Houston, Texas</div>
+        </div>
+      </div>
+      <div class="cinfo-item">
+        <div class="cinfo-icon">✉️</div>
+        <div>
+          <div class="cinfo-label">Email</div>
+          <div class="cinfo-val">info@1464countrycleaner.com</div>
+        </div>
+      </div>
+      <div class="cinfo-item">
+        <div class="cinfo-icon">⏰</div>
+        <div>
+          <div class="cinfo-label">Hours</div>
+          <div class="cinfo-val">Mon – Sat: 7am – 8pm<br>Sunday: 9am – 5pm</div>
+        </div>
+      </div>
+      <p style="font-size:.85rem;color:var(--grey);margin-top:16px;font-weight:600;">Follow &amp; Connect With Us:</p>
+      <div class="social-row">
+        <a href="#" class="soc-btn">f</a>
+        <a href="#" class="soc-btn">ig</a>
+        <a href="#" class="soc-btn">yt</a>
+        <a href="#" class="soc-btn">tw</a>
+      </div>
+    </div>
+    <!-- Form -->
+    <div class="fu">
+      <div class="form-card">
+        <h4>Book a Pickup or Send Us a Message</h4>
+        <p class="form-sub">We'll get back to you within the hour! 😊</p>
+        <!--
+          ✏️ ACTIVATE FORM: Go to formspree.io → free account
+          → New Form → paste your Form ID below replacing YOUR_FORM_ID
+        -->
+        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" id="cForm">
+          <div class="form-grid">
+            <div>
+              <label>Full Name *</label>
+              <input type="text" name="name" placeholder="e.g. Michael Johnson" required/>
+            </div>
+            <div>
+              <label>Phone Number *</label>
+              <input type="tel" name="phone" placeholder="(713) XXX-XXXX" required/>
+            </div>
+            <div class="full">
+              <label>Email Address</label>
+              <input type="email" name="email" placeholder="your@email.com"/>
+            </div>
+            <div class="full">
+              <label>Service Required *</label>
+              <select name="service" required>
+                <option value="" disabled selected>Select a service...</option>
+                <option>Wash &amp; Fold</option>
+                <option>Dry Cleaning</option>
+                <option>Ironing &amp; Pressing</option>
+                <option>Free Pickup &amp; Delivery</option>
+                <option>Alteration &amp; Repair</option>
+                <option>Bedding &amp; Comforters</option>
+                <option>Other / General Inquiry</option>
+              </select>
+            </div>
+            <div class="full">
+              <label>Your Houston Address (for Pickup)</label>
+              <input type="text" name="address" placeholder="Street, Neighborhood, Houston TX"/>
+            </div>
+            <div class="full">
+              <label>Message / Extra Notes</label>
+              <textarea name="message" rows="4" placeholder="Tell us anything extra we should know — we're all ears! 😊"></textarea>
+            </div>
+            <div class="full">
+              <button type="submit" class="btn-submit">
+                📩 Send Message to Country Cleaner
+              </button>
+            </div>
+          </div>
+        </form>
+        <div class="success-msg" id="sMsg">
+          🎉 <strong>Message received!</strong> We'll call you back shortly at the number you provided!
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="ft-brand">
+        <span class="ft-brand-num">1464</span><br>
+        <span class="ft-brand-name">COUNTRY CLEANER</span>
+      </div>
+      <p class="ft-desc">Houston's warm &amp; friendly neighbourhood laundry service. Professional, reliable and always done with care — serving the community 7 days a week.</p>
+      <div class="ft-soc">
+        <a href="#">f</a><a href="#">ig</a><a href="#">yt</a><a href="#">tw</a>
+      </div>
+    </div>
+    <div>
+      <div class="ft-heading">Quick Links</div>
+      <a class="ft-link" href="#home">Home</a>
+      <a class="ft-link" href="#services">Services</a>
+      <a class="ft-link" href="#pickup">Free Pickup</a>
+      <a class="ft-link" href="#alteration">Alteration</a>
+      <a class="ft-link" href="#locations">Locations</a>
+      <a class="ft-link" href="#contact">Contact Us</a>
+    </div>
+    <div>
+      <div class="ft-heading">Our Services</div>
+      <a class="ft-link" href="#services">Wash &amp; Fold</a>
+      <a class="ft-link" href="#services">Dry Cleaning</a>
+      <a class="ft-link" href="#services">Ironing &amp; Pressing</a>
+      <a class="ft-link" href="#alteration">Alteration &amp; Repair</a>
+      <a class="ft-link" href="#services">Bedding &amp; Comforters</a>
+    </div>
+    <div>
+      <div class="ft-heading">Contact Us</div>
+      <p class="ft-info">📞 (281) 277-0001</p>
+      <p class="ft-info">📍 17251 Westheimer Rd<br>&nbsp;&nbsp;&nbsp;&nbsp;Houston, Texas</p>
+      <p class="ft-info">✉️ info@1464countrycleaner.com</p>
+      <p class="ft-info">⏰ Mon–Sat: 7am – 8pm<br>&nbsp;&nbsp;&nbsp;&nbsp;Sun: 9am – 5pm</p>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <span class="ft-copy">© 2024 1464 Country Cleaner. All rights reserved. Houston, Texas.</span>
+    <span class="ft-copy">Built with ❤️ for the Houston Community</span>
+  </div>
+</footer>
+
+<!-- Scroll to top -->
+<button id="stb" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// Navbar scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
+  document.getElementById('stb').classList.toggle('show',window.scrollY>400);
+  const secs=document.querySelectorAll('section[id]');
+  let cur='';
+  secs.forEach(s=>{if(window.scrollY>=s.offsetTop-90)cur=s.id;});
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.classList.toggle('active',a.getAttribute('href')==='#'+cur);
+  });
+});
+
+// Mobile menu
+function toggleMenu(){
+  document.getElementById('ham').classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('ham').classList.remove('open');
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// Fade-up scroll animation
+const obs=new IntersectionObserver(
+  es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');})},
+  {threshold:.08}
+);
+document.querySelectorAll('.fu').forEach(el=>obs.observe(el));
+
+// Contact form
+document.getElementById('cForm').addEventListener('submit',function(e){
+  if(this.action.includes('YOUR_FORM_ID')){
+    e.preventDefault();
+    document.getElementById('sMsg').style.display='block';
+    this.reset();
+    setTimeout(()=>{document.getElementById('sMsg').style.display='none';},6000);
+  }
+});
+</script>
+</body>
+</html>
